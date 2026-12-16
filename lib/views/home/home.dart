@@ -1,4 +1,5 @@
 import 'package:fikra/constants/MyColour.dart';
+import 'package:fikra/views/home/profile.dart';
 import 'package:fikra/widgets/custom_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -100,7 +101,7 @@ class _HomeState extends State<Home> {
             thickness: 0.8,
             radius: BorderRadius.circular(20),
           ),
-          PageView(children: [Home1()]),
+          Expanded(child: PageView(children: [Home1(), Profile()])),
         ],
       ),
     );
