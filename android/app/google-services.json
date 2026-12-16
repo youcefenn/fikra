@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "551443127611",
+    "project_id": "fikra-3d7ae",
+    "storage_bucket": "fikra-3d7ae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:551443127611:android:57b2dcef6f64e1f698ab1e",
+        "android_client_info": {
+          "package_name": "com.example.fikra"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "551443127611-1ut91t37s8tmh5u1g85r4to69mr76id9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fikra",
+            "certificate_hash": "3c86773c59a5f649b381e96f1ac3d9cff82acdb7"
+          }
+        },
+        {
+          "client_id": "551443127611-c4qdeiqago84t72lugett35c2lgj2jln.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7qMOfkD0GGy5NFIu60bl1oUVudqBRlQ0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "551443127611-c4qdeiqago84t72lugett35c2lgj2jln.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "551443127611-k86d3ud6fdbjjefqbicof4noj5ahj0mj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.fikra"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
