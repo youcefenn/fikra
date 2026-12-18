@@ -48,6 +48,7 @@ dependencies:
   standard_searchbar: ^2.1.1
   animated_notch_bottom_bar: ^1.0.4
   stylish_bottom_bar: ^1.1.1
+  image_picker: ^1.2.4
   
 
 dev_dependencies:

@@ -9,6 +9,7 @@ import 'package:fikra/views/home/home_onboarding/interests.dart';
 import 'package:fikra/views/home/home_onboarding/language_view.dart';
 import 'package:fikra/views/home/home_onboarding/primary_goals.dart';
 import 'package:fikra/views/home/home_onboarding/spend_learning.dart';
+import 'package:fikra/views/home/profile/edit_profile.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -30,6 +31,7 @@ class Main extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       theme: ThemeData(scaffoldBackgroundColor: Colors.white),
+
       debugShowCheckedModeBanner: false,
       initialRoute: "/Login",
       getPages: [
@@ -43,6 +45,7 @@ class Main extends StatelessWidget {
         GetPage(name: "/SpendLearning", page: () => SpendLearning()),
         GetPage(name: "/Interests", page: () => Interests()),
         GetPage(name: "/Courses", page: () => Courses()),
+        GetPage(name: "/editProfile", page: () => EditProfile()),
       ],
     );
   }

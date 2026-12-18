@@ -1,8 +1,13 @@
 import 'package:fikra/constants/MyColour.dart';
-import 'package:fikra/views/home/profile.dart';
+import 'package:fikra/views/home/bookmarks/bookmarks.dart';
+import 'package:fikra/views/home/chat/chat.dart';
+import 'package:fikra/views/home/home_controller.dart';
+import 'package:fikra/views/home/my_courses/my_courses.dart';
+import 'package:fikra/views/home/profile/profile.dart';
 import 'package:fikra/widgets/custom_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:stylish_bottom_bar/stylish_bottom_bar.dart';
 
 class Home extends StatefulWidget {
@@ -15,13 +20,15 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   final user = FirebaseAuth.instance.currentUser;
   final Mycolour mycolour = Mycolour();
+  final controller = Get.put(HomeController());
+  int selected = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: StylishBottomBar(
         option: AnimatedBarOptions(
           iconSize: 32,
-          barAnimation: BarAnimation.liquid,
+          barAnimation: BarAnimation.drop,
           iconStyle: IconStyle.animated,
           opacity: 0.3,
         ),
@@ -43,37 +50,45 @@ class _HomeState extends State<Home> {
         items: [
           BottomBarItem(
             icon: const Icon(Icons.home_filled),
-            backgroundColor: Colors.red,
+
             title: const Text(""),
+            selectedColor: Colors.deepOrange,
+            unSelectedColor: Colors.black,
           ),
           BottomBarItem(
             icon: const Icon(Icons.bookmarks_outlined),
             title: const Text(""),
-            backgroundColor: Colors.orange,
+            selectedColor: Colors.deepOrange,
+            unSelectedColor: Colors.black,
           ),
           BottomBarItem(
             icon: const Icon(Icons.menu_book_rounded),
             title: const Text(""),
-            backgroundColor: Colors.purple,
+            selectedColor: Colors.deepOrange,
+            unSelectedColor: Colors.black,
           ),
           BottomBarItem(
             icon: const Icon(Icons.message),
             title: const Text(""),
-            backgroundColor: Colors.green,
+            selectedColor: Colors.deepOrange,
+            unSelectedColor: Colors.black,
           ),
           BottomBarItem(
             icon: const Icon(Icons.person_outline_sharp),
             title: const Text(""),
-            backgroundColor: Colors.green,
+            selectedColor: Colors.deepOrange,
+            unSelectedColor: Colors.black,
           ),
         ],
+
         fabLocation: StylishBarFabLocation.center,
         hasNotch: false,
-        // currentIndex: selected,
+        currentIndex: selected,
         onTap: (index) {
           setState(() {
-            // selected = index;
-            // controller.jumpToPage(index);
+            selected = index;
+            controller.changePage(selected);
+            print(selected);
           });
         },
       ),
@@ -101,7 +116,17 @@ class _HomeState extends State<Home> {
             thickness: 0.8,
             radius: BorderRadius.circular(20),
           ),
-          Expanded(child: PageView(children: [Home1(), Profile()])),
+          Expanded(
+            child: PageView(
+              onPageChanged: (value) {
+                setState(() {
+                  selected = value;
+                });
+              },
+              controller: controller.pageController,
+              children: [Home1(), Bookmarks(), MyCourses(), Chat(), Profile()],
+            ),
+          ),
         ],
       ),
     );

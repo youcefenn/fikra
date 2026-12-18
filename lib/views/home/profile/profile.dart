@@ -1,4 +1,5 @@
 import "package:fikra/constants/MyColour.dart";
+import "package:fikra/views/home/profile/edit_profile.dart";
 import "package:firebase_auth/firebase_auth.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
@@ -20,12 +21,29 @@ class _ProfileState extends State<Profile> {
       child: Column(
         children: [
           SizedBox(height: 30),
-          CircleAvatar(
-            backgroundColor: mycolour.mygrey02,
-            radius: 60,
+          Stack(
+            children: [
+              CircleAvatar(
+                backgroundColor: mycolour.mygrey02,
+                radius: 60,
 
-            backgroundImage: user?.photoURL != null ? NetworkImage(user!.photoURL!) : null,
-            child: user?.photoURL == null ? const Icon(Icons.person) : null,
+                backgroundImage: user?.photoURL != null ? NetworkImage(user!.photoURL!) : null,
+                child: user?.photoURL == null ? const Icon(Icons.person) : null,
+              ),
+              Positioned(
+                bottom: 0,
+                right: 0,
+                child: GestureDetector(
+                  onTap: () {
+                    Get.to(EditProfile());
+                  },
+                  child: CircleAvatar(
+                    backgroundColor: mycolour.myblack,
+                    child: Icon(Icons.edit_outlined, color: mycolour.mywhite),
+                  ),
+                ),
+              ),
+            ],
           ),
           SizedBox(height: 17),
           Text("${user!.displayName}", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
