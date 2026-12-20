@@ -87,12 +87,25 @@ class _HomeState extends State<Home> {
               children: [
                 IconButton(onPressed: () {}, icon: Icon(Icons.settings)),
                 CustomText1(
-                  text: "Fikra",
+                  text: selected == 0
+                      ? "Fikra"
+                      : selected == 1
+                      ? "Bookmarks"
+                      : selected == 2
+                      ? "My courses"
+                      : selected == 3
+                      ? "Chat"
+                      : "Profile",
                   fontFamily: "Inter",
                   color: mycolour.myblack,
                   fontSize: 21,
                 ),
-                IconButton(onPressed: () {}, icon: Icon(Icons.notifications_none_sharp)),
+                IconButton(
+                  onPressed: () {},
+                  icon: Icon(
+                    selected == 1 ? Icons.filter_alt_outlined : Icons.notifications_none_sharp,
+                  ),
+                ),
               ],
             ),
           ),
