@@ -1,4 +1,6 @@
 import 'package:fikra/firebase_options.dart';
+import 'package:fikra/middleware/auth_midleware.dart';
+import 'package:fikra/middleware/home_midleware.dart';
 import 'package:fikra/views/auth/login/login.dart';
 import 'package:fikra/views/auth/login/login_with_password.dart';
 import 'package:fikra/views/auth/onboarding/onboarding.dart';
@@ -21,7 +23,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   sharedPref_auth = await SharedPreferences.getInstance();
   sharedPref_home = await SharedPreferences.getInstance();
-  sharedPref_home?.setString("id", "1");
+
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(Main());
 }
@@ -33,13 +35,13 @@ class Main extends StatelessWidget {
       theme: ThemeData(scaffoldBackgroundColor: Colors.white),
 
       debugShowCheckedModeBanner: false,
-      initialRoute: "/Login",
+      initialRoute: "/",
       getPages: [
-        GetPage(name: "/", page: () => Onboarding(), middlewares: []),
+        GetPage(name: "/", page: () => Onboarding(), middlewares: [AuthMidleware()]),
         GetPage(name: "/Register", page: () => Register()),
         GetPage(name: "/Login", page: () => Login()),
         GetPage(name: "/LoginWithPassword", page: () => LoginWithPassword()),
-        GetPage(name: "/Home", page: () => Home(), middlewares: []),
+        GetPage(name: "/Home", page: () => Home(), middlewares: [HomeMidleware()]),
         GetPage(name: "/LanguageView", page: () => LanguageView()),
         GetPage(name: "/PrimaryGoals", page: () => PrimaryGoals()),
         GetPage(name: "/SpendLearning", page: () => SpendLearning()),

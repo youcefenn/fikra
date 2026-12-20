@@ -1,3 +1,4 @@
+import 'package:fikra/main.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fikra/constants/MyColour.dart';
 import 'package:fikra/widgets/custom_button.dart';
@@ -40,6 +41,7 @@ class _CoursesState extends State<Courses> {
         child: CustomButton1(
           onPress: () {
             Get.toNamed("Home");
+            sharedPref_home!.setString("id", "1");
           },
           color: mycolour.myblack,
           text: "Next",
@@ -70,6 +72,7 @@ class _CoursesState extends State<Courses> {
                 TextButton(
                   onPressed: () {
                     Get.toNamed("Home");
+                    sharedPref_home!.setString("id", "1");
                   },
                   child: Text("Skip", style: TextStyle(fontSize: 20, color: mycolour.mygrey02)),
                 ),

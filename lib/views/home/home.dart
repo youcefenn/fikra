@@ -22,6 +22,7 @@ class _HomeState extends State<Home> {
   final Mycolour mycolour = Mycolour();
   final controller = Get.put(HomeController());
   int selected = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,21 +33,6 @@ class _HomeState extends State<Home> {
           iconStyle: IconStyle.animated,
           opacity: 0.3,
         ),
-        // option: BubbleBarOptions(
-        //   barStyle: BubbleBarStyle.horizotnal,
-        //   // barStyle: BubbleBarStyle.vertical,
-        //   bubbleFillStyle: BubbleFillStyle.fill,
-        //   // bubbleFillStyle: BubbleFillStyle.outlined,
-        //   opacity: 0.3,
-        // ),
-        // option: DotBarOptions(
-        //   dotStyle: DotStyle.tile,
-        //   gradient: const LinearGradient(
-        //     colors: [Colors.deepPurple, Colors.pink],
-        //     begin: Alignment.topLeft,
-        //     end: Alignment.bottomRight,
-        //   ),
-        // ),
         items: [
           BottomBarItem(
             icon: const Icon(Icons.home_filled),

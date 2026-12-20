@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:fikra/constants/MyColour.dart';
 import 'package:fikra/widgets/custom_button.dart';
 import 'package:fikra/widgets/custom_text_field.dart';

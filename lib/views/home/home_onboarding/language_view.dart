@@ -84,7 +84,7 @@ class _LanguageViewState extends State<LanguageView> {
             SizedBox(height: 40),
             CustomButton1(
               onPress: () {
-                Get.toNamed("PrimaryGools");
+                Get.toNamed("/PrimaryGoals");
               },
               color: mycolour.myblack,
               text: "Select",
